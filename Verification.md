@@ -50,6 +50,9 @@ Finally, the log indicates whether the installation was successful or not, and w
 ```
 This is a new version `3.0.162522`, compared to the one installed before the update `3.0.162422`.
 
+
+## No new version available
+
 In the rare event that no new RINA IR is available, the log will *not* show the line `Installing now.`, but immediately `Done installing.` and the `UP TO DATE` line will show the same version installed `3.0.161711`.
 The suffix `-20240110T033634` is the timestamp of the version that was downloaded and does not indicate a new version, just the date and time it was downloaded.
 ```
