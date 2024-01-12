@@ -11,22 +11,6 @@ Then IRSYNC waits for the configured time, usually 10 minutes.
 
 Iff the AP has a newer version, IRSYNC will receive a SYN001 response with the new version. IRSYNC will then proceed to install that version.
 
-## monitoring at NO L2 SD
-
-In Norway, we strongly suggest to run the IRSYNC app schedule of daily at 04:30 CE(S)T. This way, the Norwegian L2 SD, with access to APNO01, can monitor whether your RINA is operating properly and inform you if no IR SYNC request has been received.
-
-### Flexible response (draft)
-
-1 day without an IR SYNC request received by 04:40 CE(S)T:
-You should be be informed ny e-mail.
-
-2 days without an IR SYNC request received by 04:40 CE(S)T:
-You will be informed by e-mail and asked to respond by e-mail after checking your RINA and IRSYNC installation as per this document.
-
-3 days without an IR SYNC request received by 04:40 CE(S)T:
-You will be informed by e-mail and telephone and asked to cooperate with our RINA L2 SD *the same day* to make sure your RINA is working properly.
-The maximum permitted downtime for RINA is 5,5 days, and now there are only 2 days left to get it online again. Immediate action is required, and our L2 SDs are ready to assist you.
-
 ## logs
 
 You can verify the operation of the IRSYNC app yourself by checking the logs at `D:\EESSI\IRSYNC\logs\eux-rina-irsync.log`. Your path will be different, depending on your IRSYNC installation.
