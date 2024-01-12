@@ -13,7 +13,7 @@ Iff the AP has a newer version, IRSYNC will receive a SYN001 response with the n
 
 ## monitoring at NO L2 SD
 
-In Norway, we strongly suggest to run the IRSYNC app daily at 04:30 CE(S)T. This way, the Norwegian L2 SD, with access to APNO01, can monitor whether your RINA is operating properly and inform you if no IR SYNC request has been received.
+In Norway, we strongly suggest to run the IRSYNC app schedule of daily at 04:30 CE(S)T. This way, the Norwegian L2 SD, with access to APNO01, can monitor whether your RINA is operating properly and inform you if no IR SYNC request has been received.
 
 ### Flexible response (draft)
 
