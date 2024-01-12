@@ -165,14 +165,3 @@ The SYN001 response is stored at `D:\EESSI\Share\msg_in\NO_889640782\65984bb8-7f
 
 `D:\EESSI\Share\msg_in\NO_889640782\` is the path for NAV, at your site it will be different. Your suffix will be `{COUNTRY_CODE}_{INSTITUTION_ID}` instead of `NO_889640782`.
 
-
-
-<pre>
-```mermaid
-graph TD;
-  A-->B;
-  A-->C;
-  B-->D;
-  C-->D;
-```
-</pre>
