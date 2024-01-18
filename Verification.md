@@ -105,7 +105,7 @@ The log at `D:\EESSI\HolodeckB2B\logs\holodeckb2b.log` will show something like 
 2024-01-10 04:30:51,239 (pool-2-thread-5)[INFO ] org.holodeckb2b.msgproc.INITIATOR_IN_FLOW.ReadReceipt - Receipt [msgId=4cd9e8fd-8a2a-4cf7-8ff0-a35470a436e1@NO:APNO01] received for message with id:4c54419d-0b99-4f58-9cdd-b535052e8379@10.184.224.47
 ```
 
-The user message is stored at `D:\EESSI\Share\msg_out\e02b869e-ecb5-43a9-ada7-12cdd49197b2.xml` and looks like this:
+The outbound SYN002 user message XML payload is stored at `D:\EESSI\Share\msg_out\e02b869e-ecb5-43a9-ada7-12cdd49197b2.xml` and looks like this:
 
 ```xml
 <sbdh:StandardBusinessDocument xmlns:sbdh="http://eessi.dgempl.ec.europa.eu/namespaces/sbdh" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://eessi.dgempl.ec.europa.eu/namespaces/sbdh SYNC_SUC_02-4.2-DataDestination-DataSource-Start-SYN002-4.2.xsd">
@@ -158,7 +158,69 @@ The AP needs some time to prepare and send the SYN001 response. After some minut
 The SYN001 response is stored at `D:\EESSI\Share\msg_in\NO_889640782\65984bb8-7fac-4ad5-b6b5-8f2a9c429bc8.xml` and starts like this:
 
 ```xml
-<sbdh:StandardBusinessDocument xsi:schemaLocation="http://eessi.dgempl.ec.europa.eu/namespaces/sbdh SYNC_SUC_02-4.2-DataSource-DataDestination-New-SYN001-4.2.xsd" xmlns:sbdh="http://eessi.dgempl.ec.europa.eu/namespaces/sbdh" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:sed="http://ec.europa.eu/eessi/ns/4_2/SYN001"><sbdh:StandardBusinessDocumentHeader><sbdh:HeaderVersion>1.1</sbdh:HeaderVersion><sbdh:Sender><sbdh:Identifier Authority="urn:eu:europa:ec:dgempl:eessi:ir">NO:APNO01</sbdh:Identifier><sbdh:ContactTypeIdentifier>DataSource</sbdh:ContactTypeIdentifier></sbdh:Sender><sbdh:Receiver><sbdh:Identifier Authority="urn:eu:europa:ec:dgempl:eessi:ir">NO:889640782</sbdh:Identifier><sbdh:ContactTypeIdentifier>DataDestination</sbdh:ContactTypeIdentifier></sbdh:Receiver><sbdh:DocumentIdentification><sbdh:TypeVersion>4.2</sbdh:TypeVersion><sbdh:InstanceIdentifier>8a52eddb-7a67-481b-aa50-9d5939b8bb33</sbdh:InstanceIdentifier><sbdh:Type>SYN001</sbdh:Type><sbdh:CaseAction>New</sbdh:CaseAction><sbdh:CreationDateAndTime>2024-01-10T03:36:07Z</sbdh:CreationDateAndTime></sbdh:DocumentIdentification><sbdh:BusinessScope><sbdh:SetId>8a52eddb-7a67-481b-aa50-9d5939b8bb33</sbdh:SetId><sbdh:CaseId><sbdh:InstanceIdentifier>ed8068b1-ed1c-4cda-8b56-cd8ad4c5082a</sbdh:InstanceIdentifier><sbdh:BusinessServiceName>SYNC_SUC_02:4.2</sbdh:BusinessServiceName></sbdh:CaseId><sbdh:DocumentVersion>1</sbdh:DocumentVersion></sbdh:BusinessScope></sbdh:StandardBusinessDocumentHeader><sed:SYN001 xsi:schemaLocation="http://ec.europa.eu/eessi/ns/4_2/SYN001 SYN001-4.2.xsd"><IRSync><version>3.0.162522</version><InstitutionRepository><CentralServicesNode><officialID>EU:CSN01</officialID><EbMSSignatureCertificates><EbMSSignatureCertificate><CertificateIdentification><thumbprint>C41245CBFAA5B3EA305A1DB4137F9A3B9E0E404A</thumbprint></CertificateIdentification></EbMSSignatureCertificate></EbMSSignatureCertificates><SystemMessageEndpoint><channel>https://csn1.eessi.testa.eu/msh/msh.mshHttpSoap12Endpoint/</channel><messageExchangePattern>push</messageExchangePattern></SystemMessageEndpoint><TLSCertificates><TLSCertificate><CertificateIdentification><thumbprint>B4FAE471139FF05FBA8683169A337B805CC72D19</thumbprint></CertificateIdentification></TLSCertificate></TLSCertificates></CentralServicesNode><Institutions><Institution><officialID>AT:4F00</officialID><cLDId>KFWELS</cLDId><countryCode><value>AT</value></countryCode><isPublicIndicator><value>1</value></isPublicIndicator><isLiaisonBodyIndicator><value>0</value><
+<sbdh:StandardBusinessDocument xsi:schemaLocation="http://eessi.dgempl.ec.europa.eu/namespaces/sbdh SYNC_SUC_02-4.2-DataSource-DataDestination-New-SYN001-4.2.xsd" xmlns:sbdh="http://eessi.dgempl.ec.europa.eu/namespaces/sbdh" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:sed="http://ec.europa.eu/eessi/ns/4_2/SYN001">
+    <sbdh:StandardBusinessDocumentHeader>
+        <sbdh:HeaderVersion>1.1</sbdh:HeaderVersion>
+        <sbdh:Sender>
+            <sbdh:Identifier Authority="urn:eu:europa:ec:dgempl:eessi:ir">NO:APNO01</sbdh:Identifier>
+            <sbdh:ContactTypeIdentifier>DataSource</sbdh:ContactTypeIdentifier>
+        </sbdh:Sender>
+        <sbdh:Receiver>
+            <sbdh:Identifier Authority="urn:eu:europa:ec:dgempl:eessi:ir">NO:889640782</sbdh:Identifier>
+            <sbdh:ContactTypeIdentifier>DataDestination</sbdh:ContactTypeIdentifier>
+        </sbdh:Receiver>
+        <sbdh:DocumentIdentification>
+            <sbdh:TypeVersion>4.2</sbdh:TypeVersion>
+            <sbdh:InstanceIdentifier>8a52eddb-7a67-481b-aa50-9d5939b8bb33</sbdh:InstanceIdentifier>
+            <sbdh:Type>SYN001</sbdh:Type>
+            <sbdh:CaseAction>New</sbdh:CaseAction>
+            <sbdh:CreationDateAndTime>2024-01-10T03:36:07Z</sbdh:CreationDateAndTime>
+        </sbdh:DocumentIdentification><sbdh:BusinessScope>
+        <sbdh:SetId>8a52eddb-7a67-481b-aa50-9d5939b8bb33</sbdh:SetId>
+        <sbdh:CaseId>
+            <sbdh:InstanceIdentifier>ed8068b1-ed1c-4cda-8b56-cd8ad4c5082a</sbdh:InstanceIdentifier>
+            <sbdh:BusinessServiceName>SYNC_SUC_02:4.2</sbdh:BusinessServiceName>
+        </sbdh:CaseId><sbdh:DocumentVersion>1</sbdh:DocumentVersion>
+    </sbdh:BusinessScope>
+    </sbdh:StandardBusinessDocumentHeader>
+    <sed:SYN001 xsi:schemaLocation="http://ec.europa.eu/eessi/ns/4_2/SYN001 SYN001-4.2.xsd">
+        <IRSync>
+            <version>3.0.162522</version>
+            <InstitutionRepository>
+                <CentralServicesNode>
+                    <officialID>EU:CSN01</officialID>
+                    <EbMSSignatureCertificates>
+                        <EbMSSignatureCertificate>
+                            <CertificateIdentification>
+                                <thumbprint>C41245CBFAA5B3EA305A1DB4137F9A3B9E0E404A</thumbprint>
+                            </CertificateIdentification>
+                        </EbMSSignatureCertificate>
+                    </EbMSSignatureCertificates>
+                    <SystemMessageEndpoint>
+                        <channel>https://csn1.eessi.testa.eu/msh/msh.mshHttpSoap12Endpoint/</channel>
+                        <messageExchangePattern>push</messageExchangePattern>
+                    </SystemMessageEndpoint>
+                    <TLSCertificates>
+                        <TLSCertificate>
+                            <CertificateIdentification>
+                                <thumbprint>B4FAE471139FF05FBA8683169A337B805CC72D19</thumbprint>
+                            </CertificateIdentification>
+                        </TLSCertificate>
+                    </TLSCertificates>
+                </CentralServicesNode>
+                <Institutions>
+                    <Institution>
+                        <officialID>AT:4F00</officialID>
+                        <cLDId>KFWELS</cLDId>
+                        <countryCode>
+                            <value>AT</value>
+                        </countryCode>
+                        <isPublicIndicator>
+                            <value>1</value>
+                        </isPublicIndicator>
+                        <isLiaisonBodyIndicator>
+                            <value>0</value>
+...
 ```
 
 `D:\EESSI\Share\msg_in\NO_889640782\` is the path for NAV, at your site it will be different. Your suffix will be `{COUNTRY_CODE}_{INSTITUTION_ID}` instead of `NO_889640782`.
