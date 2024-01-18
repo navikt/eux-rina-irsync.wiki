@@ -83,8 +83,9 @@ Whenever RINA requests an IR update sending a SYN002 to the AP, the AP responds 
 3. APclient then processes the MMD and stores its idea of a SED, i.e. the XML SYN001 without the SBDH, also in `/eessi/share/data/msg_in/<CC>_<CI ID>/`
 4. APclient or CPITX then converts the XML SYN001 to RINAs JSON format and stores it in `/eess/share/cdm/organisation/`
 
-Steps 1 to 3 store over 30 MB each. Step 4 stores about 30 MB as well. The total is about 120 MB per IR update. This data is never used again.
-Provided the IR is updated daily, this amounts to about 4 GB per month, or 48 GB per year.
+In ACC, steps 1 to 3 store over 30 MB each. Step 4 stores about 20 MB as well. The total is about 100 MB per IR update. This data is never used again.
+Provided the IR is updated daily, this amounts to about 3 GB per month, or 36 GB per year.
+In PROD, the numbers are about 1/3 times higher.
 
 We are working on a solution to delete this data after a few days.
 
