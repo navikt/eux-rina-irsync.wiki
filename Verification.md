@@ -74,6 +74,20 @@ The suffix `-20240110T033634` is the timestamp of the version that was downloade
 2023-12-26 04:40:02  [qtp1810518740-20] INFO  n.n.e.r.a.r.RinaCpiSynchronizationService.getInstitutionVersions 101 -  UP TO DATE : NO:889640782 installedVersion 3.0.161711-20231224T033621 is >= available 3.0.161711-20231225T033643
 ```
 
+### SYN001 Up to and including CDM 4.2
+
+Whenever RINA requests an IR update sending a SYN002 to the AP, the AP responds with a SYN001 containing the latest version of the IR if it is newer than the one stated in the SYN002 request.
+
+1. Holodeck stores the XML SYN001 in `/eessi/share/repository/temp/plcin/` or whereever you set `TempDir` in holodeckb2b.conf.
+2. Holodeck's file delivery module then stores the entire ebMS message including the XML SYN001 in `/eessi/share/data/msg_in/<CC>_<CI ID>/`
+3. APclient then processes the MMD and stores its idea of a SED, i.e. the XML SYN001 without the SBDH, also in `/eessi/share/data/msg_in/<CC>_<CI ID>/`
+4. APclient or CPITX then converts the XML SYN001 to RINAs JSON format and stores it in `/eess/share/cdm/organisation/`
+
+Steps 1 to 3 store over 30 MB each. Step 4 stores about 30 MB as well. The total is about 120 MB per IR update. This data is never used again.
+Provided the IR is updated daily, this amounts to about 4 GB per month, or 48 GB per year.
+
+We are working on a solution to delete this data after a few days.
+
 # HolodeckB2B
 
 Holodeck is the component that sends the SYN002 request to the APs. Some seconds after the IRSYNC app has requested the new version, Holodeck will send an ebMS User Message to the APs.
