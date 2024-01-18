@@ -85,6 +85,30 @@ Whenever RINA requests an IR update sending a SYN002 to the AP, the AP responds 
 
 In ACC, steps 1 to 3 store over 30 MB each. Step 4 stores about 20 MB as well. The total is about 100 MB per IR update. This data is never used again.
 Provided the IR is updated daily, this amounts to about 3 GB per month, or 36 GB per year.
+
+Only Holodeck cleans up its temporary files. The other components do not.
+
+From `workers.xml` :
+
+```xml
+    <!-- ==============================================================
+    This worker is responsible for cleaning up information on old and
+    processed messages, i.e. remove the meta-data information from the
+    database and delete associated payloads from the file system.
+    Through the optional "purgeAfterDays" parameter the number of days
+    after which the message information should be removed can be set.
+    If not specified 30 days is used as the default setting.
+    =============================================================== -->
+    <worker name="cleanupWorker" interval="3600" activate="true" delay="60"
+        workerClass="org.holodeckb2b.ebms3.workers.PurgeOldMessagesWorker">
+        <!-- Using this configuration Pull Requests and "Empty MPC" Error Messages are removed after 1 day and the remaining message units after 7 days -->
+        <parameter name="purgeAfterDays">7</parameter>
+        <parameter name="purgePullDataAfter">1</parameter>
+    </worker>
+
+```
+
+
 In PROD, the numbers are about 1/3 times higher.
 
 We are working on a solution to delete this data after a few days.
